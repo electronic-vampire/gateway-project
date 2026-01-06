@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gateway Project</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Courier New', monospace; 
+            background: #0a0a1a; 
+            color: #00ffea;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header { text-align: center; margin: 40px 0; }
+        h1 { color: #9d4edd; font-size: 3em; margin-bottom: 10px; }
+        .subtitle { color: #c77dff; font-size: 1.2em; margin-bottom: 30px; }
+        .song { 
+            background: rgba(157, 78, 221, 0.1); 
+            border: 1px solid #9d4edd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .song-title { color: #ff6d00; font-size: 1.5em; }
+        audio { width: 100%; margin: 10px 0; }
+        .path-choice { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .path { 
+            background: rgba(0, 255, 234, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .path:hover { transform: scale(1.05); }
+        .clue-section { 
+            background: rgba(255, 109, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .submit-form { margin: 40px 0; }
+        input, textarea { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 10px 0; 
+            background: #1a1a2e;
+            border: 1px solid #00ffea;
+            color: white;
+            font-family: monospace;
+        }
+        button { 
+            background: #9d4edd; 
+            color: white; 
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        footer { text-align: center; margin-top: 50px; color: #888; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚪 THE GATEWAY PROJECT</h1>
+        <div class="subtitle">An Interactive Musical Experiment</div>
+        <p>Listen. Choose. Transform.</p>
+    </header>
+
+    <section class="song">
+        <h2 class="song-title">🎵 1. THE INVITATION</h2>
+        <p>Start your journey here. Listen carefully for clues.</p>
+        <audio controls>
+            <source src="YOUR_LINK_TO_SONG1" type="audio/mpeg">
+        </audio>
+        <p><small>After this song ends, you must choose a path...</small></p>
+    </section>
+
+    <div class="path-choice">
+        <div class="path" onclick="alert('You chose: Morning Without Memory')">
+            <h3>PATH A</h3>
+            <p>Morning Without Memory</p>
+            <small>Return to normalcy</small>
+        </div>
+        <div class="path" onclick="alert('You chose: You Are The Frequency')">
+            <h3>PATH B</h3>
+            <p>You Are The Frequency</p>
+            <small>Become the creator</small>
+        </div>
+        <div class="path" onclick="alert('You chose: The Loop')">
+            <h3>PATH C</h3>
+            <p>The Loop</p>
+            <small>Clever trap</small>
+        </div>
+    </div>
+
+    <section class="clue-section">
+        <h2>🔍 HIDDEN CLUES</h2>
+        <p>Found something? Share your discoveries:</p>
+        <ul>
+            <li>Morse code in Song 1 at 2:45</li>
+            <li>Reversed vocals in chorus</li>
+            <li>528Hz frequency tone</li>
+            <li>Palindrome in Song 2</li>
+        </ul>
+        <p><em>More clues waiting to be found...</em></p>
+    </section>
+
+    <section class="submit-form">
+        <h2>🎨 CREATE YOUR OWN PATH</h2>
+        <p>Share your Gateway interpretation with the community:</p>
+        
+        <input type="text" placeholder="Your Song Title" id="songTitle">
+        <input type="text" placeholder="Link to your Suno track" id="songLink">
+        <textarea placeholder="Describe your hidden clues/puzzles..." rows="4" id="songDesc"></textarea>
+        <input type="text" placeholder="Your Suno prompt (optional)" id="songPrompt">
+        <button onclick="submitSong()">Submit Your Creation</button>
+        
+        <p id="submitMessage" style="display:none; color:#00ffea; margin-top:10px;">
+            Thank you! Your submission will be reviewed and added to the community gallery.
+        </p>
+    </section>
+
+    <section>
+        <h2>🌐 COMMUNITY PATHS</h2>
+        <div id="communitySongs">
+            <!-- Community submissions will appear here -->
+            <p><em>Be the first to submit your path!</em></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>The Gateway Project | Created with Suno AI | #GatewayProject</p>
+        <p>Join the community on Discord and Reddit</p>
+    </footer>
+
+    <script>
+        function submitSong() {
+            const title = document.getElementById('songTitle').value;
+            const link = document.getElementById('songLink').value;
+            const desc = document.getElementById('songDesc').value;
+            
+            if (!title || !link) {
+                alert('Please fill in at least title and link');
+                return;
+            }
+            
+            // In real version, this would send to backend
+            // For now, just show message
+            document.getElementById('submitMessage').style.display = 'block';
+            
+            // Clear form
+            document.getElementById('songTitle').value = '';
+            document.getElementById('songLink').value = '';
+            document.getElementById('songDesc').value = '';
+            document.getElementById('songPrompt').value = '';
+            
+            // Add to community display (temporary)
+            const communityDiv = document.getElementById('communitySongs');
+            communityDiv.innerHTML = `
+                <div class="song">
+                    <h3>🎵 ${title}</h3>
+                    <p>${desc}</p>
+                    <a href="${link}" target="_blank" style="color:#00ffea;">Listen Here</a>
+                </div>
+            ` + communityDiv.innerHTML;
+        }
+    </script>
+</body>
+</html>
